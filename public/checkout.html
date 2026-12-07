@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Check-out — Hotel Omen</title>
+
+  <link rel="stylesheet" href="/checkout.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <div id="scene-wrap">
+
+    <canvas id="checkout-canvas"></canvas>
+    <div class="scene-darken"></div>
+
+    <div class="top-ui">
+      <div class="brand">HOTEL OMEN</div>
+      <div class="status">CHECK-OUT</div>
+    </div>
+
+    <!-- ARRIVAL -->
+    <section id="introPanel" class="intro-panel">
+
+      <p class="eyebrow">8:00 AM</p>
+
+      <h1>Before you leave.</h1>
+
+      <p class="intro-copy">
+        Please verify your departure record
+        before checking out.
+      </p>
+
+      <button id="beginCheckoutBtn"
+              class="main-btn"
+              type="button">
+        BEGIN CHECK-OUT
+      </button>
+
+    </section>
+
+    <!-- OFFICIAL RECORD -->
+    <section id="recordPanel"
+             class="record-panel hidden">
+
+      <div class="record-card">
+
+        <p class="record-label">
+          OFFICIAL GUEST RECORD · ROOM 204
+        </p>
+
+        <h2>Departure Verification</h2>
+
+        <div class="record-row verified">
+          <span>RULES 01–03</span>
+          <span>VERIFIED</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- MAIN REVEAL -->
+        <div id="rule4Block"
+             class="rule4-block hidden">
+
+          <p class="rule4-label">RULE 04</p>
+
+          <h3>NO RECORD FOUND</h3>
+
+          <p class="rule4-note">
+            This instruction does not exist
+            in our official hotel records.
+          </p>
+
+        </div>
+
+        <div class="record-actions">
+
+          <button id="verifyBtn"
+                  class="main-btn"
+                  type="button">
+            VERIFY DEPARTURE
+          </button>
+
+          <button id="receiptBtn"
+                  class="main-btn hidden"
+                  type="button">
+            ISSUE RECEIPT
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="progress">100%</div>
+
+  </div>
+
+  <script type="module" src="/checkout.js"></script>
+  <script src="/performance.js" defer></script>
+  <script src="/soundscape.js" defer></script>
+</body>
+</html>

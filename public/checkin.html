@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Check In — Hotel Omen</title>
+
+  <link rel="stylesheet" href="/checkin.css">
+</head>
+
+<body>
+
+  <main class="checkin-page">
+
+    <div class="background-glow"></div>
+    <div class="vignette"></div>
+
+    <div class="checkin-content">
+
+      <header class="hotel-header">
+        <div class="hotel-symbol">✦</div>
+        <p class="hotel-name">HOTEL OMEN</p>
+        <div class="header-line"></div>
+        <p class="header-small">GUEST REGISTRATION</p>
+      </header>
+
+      <section class="welcome" id="welcome">
+
+        <p class="eyebrow">11:55 PM · CHECK-IN</p>
+
+        <h1>
+          Your stay<br>
+          begins here.
+        </h1>
+
+        <p class="welcome-description">
+          Every guest receives a fortune
+          upon arrival.
+        </p>
+
+        <p class="welcome-instruction">
+          Choose one slip.
+          Your selection cannot be exchanged.
+        </p>
+
+      </section>
+
+      <section class="fortune-area"
+               aria-label="Choose your fortune">
+
+        <div class="fortune-options" id="fortuneOptions">
+
+          <button class="fortune-card"
+                  type="button"
+                  data-card="0"
+                  aria-label="Choose the first fortune">
+            <span class="card-decoration">✦</span>
+            <span class="card-number">I</span>
+            <span class="card-bottom">HOTEL OMEN</span>
+          </button>
+
+          <button class="fortune-card"
+                  type="button"
+                  data-card="1"
+                  aria-label="Choose the second fortune">
+            <span class="card-decoration">✦</span>
+            <span class="card-number">II</span>
+            <span class="card-bottom">HOTEL OMEN</span>
+          </button>
+
+          <button class="fortune-card"
+                  type="button"
+                  data-card="2"
+                  aria-label="Choose the third fortune">
+            <span class="card-decoration">✦</span>
+            <span class="card-number">III</span>
+            <span class="card-bottom">HOTEL OMEN</span>
+          </button>
+
+        </div>
+
+        <div class="fortune-reveal"
+             id="fortuneReveal"
+             hidden>
+
+          <div class="revealed-paper">
+
+            <span class="paper-symbol">✦</span>
+
+            <p class="paper-title">YOUR FORTUNE</p>
+
+            <div class="paper-divider"></div>
+
+            <p class="fortune-message"
+               id="fortuneMessage"></p>
+
+            <div class="paper-divider"></div>
+
+            <p class="paper-footer">
+              KEEP THIS WITH YOU
+            </p>
+
+            <span class="paper-symbol">✦</span>
+
+          </div>
+
+          <p class="reveal-note">
+            This fortune will be returned
+            to you upon departure.
+          </p>
+
+          <button id="enterButton"
+                  class="enter-button"
+                  type="button">
+            ENTER THE HOTEL
+            <span aria-hidden="true">→</span>
+          </button>
+
+        </div>
+
+      </section>
+
+      <footer class="checkin-footer">
+
+        <span>ROOM 204</span>
+
+        <span id="footerStatus">
+          A FORTUNE AWAITS YOU
+        </span>
+
+        <span>11:55 PM</span>
+
+      </footer>
+
+    </div>
+
+  </main>
+
+  <div id="pageTransition"></div>
+
+  <script src="/checkin.js" defer></script>
+
+</body>
+</html>

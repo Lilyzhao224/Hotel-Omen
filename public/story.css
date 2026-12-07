@@ -1,0 +1,446 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+:root {
+  --dark: #120c09;
+  --paper: #e9dfc8;
+  --ink: #493327;
+  --red: #995245;
+  --cream: #f0e2c9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+
+  background: var(--dark);
+  color: var(--cream);
+
+  font-family: Georgia, serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* --------------------------------
+   BACKGROUND
+-------------------------------- */
+
+.background-glow,
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.background-glow {
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #423024 0%,
+    #23170f 46%,
+    #0c0806 100%
+  );
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+/* --------------------------------
+   HEADER
+-------------------------------- */
+
+.site-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 30px 35px;
+
+  color: #c9ae91;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.15em;
+}
+
+/* --------------------------------
+   PAGE
+-------------------------------- */
+
+main {
+  position: relative;
+  z-index: 1;
+
+  padding: 35px 20px 90px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 22px 0 17px;
+
+  color: #c9a888;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.16em;
+}
+
+#receiptPage > h1,
+.missing-record > h1 {
+  margin: 0;
+
+  font: 400 clamp(56px, 7vw, 96px)/1
+    'Playfair Display', Georgia, serif;
+
+  letter-spacing: -0.045em;
+}
+
+.subtitle {
+  margin: 24px 0 42px;
+  color: #d6bca0;
+  font-size: 16px;
+}
+
+.receipt-holder {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 32px;
+}
+
+/* --------------------------------
+   RECEIPT PAPER
+-------------------------------- */
+
+.receipt {
+  width: min(350px, 100%);
+
+  padding: 38px 27px 45px;
+
+  color: var(--ink);
+  text-align: left;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 85, 58, 0.025) 0px,
+      rgba(128, 85, 58, 0.025) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(
+      145deg,
+      #f0e7d2,
+      #dbc9ab
+    );
+
+  border-top: 5px solid var(--red);
+
+  box-shadow: 0 25px 85px rgba(0, 0, 0, 0.62);
+
+  animation: printAppear 1s ease both;
+  transform-origin: top center;
+}
+
+.receipt-heading {
+  text-align: center;
+}
+
+.ornament {
+  font-size: 22px;
+  color: var(--red);
+}
+
+.receipt-heading h2 {
+  margin: 9px 0 16px;
+
+  color: #8d4739;
+
+  font: italic 400 45px
+    'Playfair Display', Georgia, serif;
+
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.receipt-heading p {
+  margin: 7px 0;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.receipt-divider {
+  height: 1px;
+  margin: 27px 0;
+
+  background: #ab6957;
+  opacity: 0.7;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+
+  margin: 17px 0;
+
+  font: 10px/1.6 'DM Mono', monospace;
+}
+
+.receipt-row span {
+  flex-shrink: 0;
+  color: #795d4d;
+}
+
+.receipt-row strong {
+  max-width: 60%;
+  overflow-wrap: anywhere;
+
+  text-align: right;
+  color: #453228;
+
+  font-weight: 500;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  color: #965343;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.fortune {
+  margin: 20px 0;
+
+  font: italic 400 27px/1.35
+    'Playfair Display', Georgia, serif;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.final-message {
+  margin: 7px 0 22px;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.barcode {
+  height: 44px;
+  margin: 0 10px 17px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #493327 0px,
+    #493327 2px,
+    transparent 2px,
+    transparent 5px,
+    #493327 5px,
+    #493327 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+
+.receipt-footer {
+  margin: 0;
+
+  color: #6e5747;
+  text-align: center;
+
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------
+   BUTTONS
+-------------------------------- */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions button {
+  min-width: 200px;
+
+  padding: 15px 20px;
+
+  border: 1px solid #d4b99a;
+  background: rgba(86, 52, 35, 0.45);
+
+  color: var(--cream);
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+
+  transition: background 0.25s ease;
+}
+
+.actions button:hover {
+  background: rgba(132, 80, 48, 0.72);
+}
+
+.actions button.secondary {
+  background: transparent;
+}
+
+.download-status {
+  min-height: 18px;
+  margin: 22px 0;
+
+  color: #d4b89a;
+
+  font: 11px 'DM Mono', monospace;
+}
+
+.closing-line {
+  margin-top: 40px;
+
+  color: #c6a686;
+
+  font: italic 22px
+    'Playfair Display', Georgia, serif;
+}
+
+/* --------------------------------
+   MISSING RECORD
+-------------------------------- */
+
+.missing-record {
+  padding-top: 15vh;
+}
+
+.missing-record p {
+  max-width: 400px;
+  margin: 25px auto;
+
+  color: #d1b79c;
+  line-height: 1.7;
+}
+
+.missing-record a {
+  display: inline-block;
+
+  padding: 14px 25px;
+
+  border: 1px solid #d1b99a;
+
+  color: var(--cream);
+  text-decoration: none;
+
+  font: 11px 'DM Mono', monospace;
+}
+
+/* --------------------------------
+   ANIMATION
+-------------------------------- */
+
+@keyframes printAppear {
+  from {
+    opacity: 0;
+    transform: scaleY(0.65);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* --------------------------------
+   PRINT RECEIPT
+-------------------------------- */
+
+@media print {
+  body {
+    min-height: 0;
+    background: white;
+  }
+
+  .background-glow,
+  .vignette,
+  .site-header,
+  .eyebrow,
+  #receiptPage > h1,
+  .subtitle,
+  .actions,
+  .download-status,
+  .closing-line {
+    display: none !important;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .receipt-holder {
+    padding: 0;
+  }
+
+  .receipt {
+    box-shadow: none;
+    animation: none;
+
+    border: 1px solid #a65b4b;
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* --------------------------------
+   MOBILE
+-------------------------------- */
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 22px 18px;
+    font-size: 8px;
+  }
+
+  main {
+    padding: 20px 17px 65px;
+  }
+
+  .receipt {
+    width: min(350px, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

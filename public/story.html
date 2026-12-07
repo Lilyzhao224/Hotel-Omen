@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Departure Receipt — Hotel Omen</title>
+
+  <link rel="stylesheet" href="/story.css">
+</head>
+
+<body>
+
+  <div class="background-glow"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <span>HOTEL OMEN</span>
+    <span>DEPARTURE COMPLETED</span>
+  </header>
+
+  <main>
+
+    <!-- IF THERE IS NO COMPLETED STAY -->
+    <section id="missingRecord"
+             class="missing-record"
+             hidden>
+
+      <h1>No receipt found.</h1>
+
+      <p>
+        Please complete your stay
+        and verify your departure first.
+      </p>
+
+      <a href="/">RETURN TO HOTEL</a>
+    </section>
+
+    <!-- FINAL RECEIPT -->
+    <section id="receiptPage" hidden>
+
+      <p class="eyebrow">
+        HOTEL OMEN · GUEST SERVICES
+      </p>
+
+      <h1>
+        Thank you<br>
+        for staying.
+      </h1>
+
+      <p class="subtitle">
+        Your departure has been recorded.
+      </p>
+
+      <div class="receipt-holder">
+
+        <article id="receipt"
+                 class="receipt">
+
+          <div class="receipt-heading">
+
+            <span class="ornament">✦</span>
+
+            <h2>Hotel Omen</h2>
+
+            <p>DEPARTURE RECEIPT</p>
+
+            <p>ROOM NO. 204</p>
+
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-row">
+            <span>NAME OF GUEST</span>
+            <strong id="guestName"></strong>
+          </div>
+
+          <div class="receipt-row">
+            <span>CHECK-IN</span>
+            <strong id="checkInTime"></strong>
+          </div>
+
+          <div class="receipt-row">
+            <span>CHECK-OUT</span>
+            <strong id="checkOutTime"></strong>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <p class="section-title">
+            PERSONAL OMEN
+          </p>
+
+          <p id="fortuneText"
+             class="fortune"></p>
+
+          <div class="receipt-divider"></div>
+
+          <p class="section-title">
+            ACTIVITY RECORD
+          </p>
+
+          <div class="receipt-row">
+            <span>KNOCKING</span>
+            <strong id="knockChoice"></strong>
+          </div>
+
+          <div class="receipt-row">
+            <span>TELEPHONE</span>
+            <strong id="phoneChoice"></strong>
+          </div>
+
+          <div class="receipt-row">
+            <span>RULE 04</span>
+            <strong id="ruleChoice"></strong>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <p class="final-message">
+            NO FURTHER INSTRUCTIONS.
+          </p>
+
+          <div class="barcode"
+               aria-hidden="true"></div>
+
+          <p class="receipt-footer">
+            THANK YOU FOR YOUR STAY.
+          </p>
+
+        </article>
+
+      </div>
+
+      <div class="actions">
+
+        <button id="saveReceipt"
+                type="button">
+          SAVE RECEIPT AS PNG
+        </button>
+
+        <button id="printReceipt"
+                type="button"
+                class="secondary">
+          PRINT RECEIPT
+        </button>
+
+      </div>
+
+      <p id="downloadStatus"
+         class="download-status"
+         aria-live="polite"></p>
+
+      <p class="closing-line">
+        We look forward to welcoming you again.
+      </p>
+
+    </section>
+
+  </main>
+
+  <script src="/story.js" defer></script>
+
+</body>
+</html>

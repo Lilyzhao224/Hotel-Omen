@@ -1,0 +1,425 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --dark: #15100d;
+  --cream: #e8d9bf;
+  --paper: #e1d2b6;
+  --brown: #483527;
+  --muted: #aa9278;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* MAIN PAGE */
+
+.checkin-page {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 50px 25px 25px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #392a20 0%,
+      #211711 45%,
+      #110d0a 100%
+    );
+}
+
+.background-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(175, 124, 72, 0.12),
+      transparent 60%
+    );
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.checkin-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 950px);
+  min-height: calc(100svh - 75px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HOTEL HEADER */
+
+.hotel-header {
+  text-align: center;
+}
+
+.hotel-symbol {
+  font-size: 19px;
+  color: #b9986c;
+  margin-bottom: 10px;
+}
+
+.hotel-name {
+  margin: 0;
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: 0.32em;
+}
+
+.header-line {
+  width: 100px;
+  height: 1px;
+  margin: 17px auto;
+  background: rgba(226, 208, 179, 0.35);
+}
+
+.header-small,
+.eyebrow,
+.welcome-instruction,
+.card-bottom,
+.card-number,
+.paper-title,
+.paper-footer,
+.reveal-note,
+.enter-button,
+.checkin-footer {
+  font-family: 'DM Mono', monospace;
+}
+
+.header-small {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+/* INTRO */
+
+.welcome {
+  margin-top: clamp(35px, 7vh, 80px);
+  text-align: center;
+}
+
+.eyebrow {
+  color: #c6a887;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 18px 0 16px;
+  font-weight: 400;
+  font-size: clamp(55px, 7vw, 98px);
+  line-height: 0.97;
+  letter-spacing: -0.045em;
+}
+
+.welcome-description {
+  font-size: 22px;
+  margin: 24px 0 6px;
+  color: #d5c1a5;
+}
+
+.welcome-instruction {
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* FORTUNE CARDS */
+
+.fortune-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fortune-options {
+  display: flex;
+  justify-content: center;
+  gap: clamp(13px, 3vw, 35px);
+  margin: 38px 0 45px;
+  width: 100%;
+}
+
+.fortune-card {
+  width: clamp(90px, 15vw, 145px);
+  height: clamp(168px, 24vw, 235px);
+
+  padding: 22px 10px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #5c4330;
+  background:
+    linear-gradient(
+      145deg,
+      #e5d6ba,
+      #c7b28e
+    );
+
+  border: 1px solid #a88f6c;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 7px rgba(80, 52, 33, 0.05);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.fortune-card:hover,
+.fortune-card:focus-visible {
+  transform: translateY(-12px) rotate(-1deg);
+  box-shadow: 0 23px 45px rgba(0, 0, 0, 0.5);
+}
+
+.fortune-card:focus-visible {
+  outline: 2px solid #ead7b7;
+  outline-offset: 4px;
+}
+
+.card-decoration {
+  font-size: 25px;
+  color: #947452;
+}
+
+.card-number {
+  font-size: 28px;
+  font-weight: 400;
+  color: #493527;
+}
+
+.card-bottom {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.fortune-options.selected .fortune-card {
+  pointer-events: none;
+}
+
+/* REVEAL */
+
+.fortune-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 45px;
+  animation: reveal 0.8s ease both;
+}
+
+.revealed-paper {
+  width: min(290px, 85vw);
+  min-height: 355px;
+  padding: 30px 26px;
+
+  background: linear-gradient(
+    150deg,
+    #e9dcc5,
+    #d4c2a3
+  );
+
+  color: var(--brown);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+
+  transform: rotate(-1deg);
+}
+
+.paper-symbol {
+  color: #9e7954;
+  font-size: 19px;
+}
+
+.paper-title {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.paper-divider {
+  width: 90%;
+  height: 1px;
+  background: rgba(87, 63, 41, 0.35);
+}
+
+.fortune-message {
+  margin: 22px 0;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.1;
+  font-style: italic;
+}
+
+.paper-footer {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.reveal-note {
+  margin: 25px 0;
+  color: #bca58b;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ENTER BUTTON */
+
+.enter-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  padding: 16px 25px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(232, 217, 191, 0.55);
+
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  transition: background 0.3s ease;
+}
+
+.enter-button:hover,
+.enter-button:focus-visible {
+  background: rgba(180, 143, 100, 0.18);
+}
+
+/* FOOTER */
+
+.checkin-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 26px 0 0;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  color: #927e69;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+/* PAGE TRANSITION */
+
+#pageTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0b0807;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+#pageTransition.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 650px) {
+  .checkin-page {
+    padding: 35px 18px 20px;
+  }
+
+  .welcome {
+    margin-top: 36px;
+  }
+
+  .welcome-description {
+    font-size: 19px;
+  }
+
+  .fortune-options {
+    gap: 12px;
+    margin: 28px 0;
+  }
+
+  .fortune-card {
+    width: min(28vw, 115px);
+    height: 175px;
+  }
+
+  .checkin-footer {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

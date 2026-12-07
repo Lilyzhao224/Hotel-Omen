@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Guest Registry — Hotel Omen</title>
+  <link rel="stylesheet" href="/guestbook.css">
+</head>
+
+<body>
+
+  <div class="background"></div>
+  <div class="vignette"></div>
+
+  <header class="site-header">
+    <span>HOTEL OMEN</span>
+    <span>GUEST SERVICES · ROOM 204</span>
+  </header>
+
+  <main>
+
+    <section id="invalidVisit" hidden>
+
+      <h1>No departure record.</h1>
+
+      <p>
+        Please complete your stay first.
+      </p>
+
+      <a href="/">
+        RETURN TO HOTEL
+      </a>
+
+    </section>
+
+    <section id="registry" hidden>
+
+      <p class="eyebrow">
+        HOTEL OMEN · GUEST SERVICES
+      </p>
+
+      <h1>
+        Thank you for<br>
+        staying with us.
+      </h1>
+
+      <p class="introduction">
+        We hope your stay was a pleasant one.
+      </p>
+
+      <div class="registry-book">
+
+        <div class="book-heading">
+
+          <div>
+            <p class="book-label">
+              HOTEL OMEN
+            </p>
+
+            <h2>Guest Registry</h2>
+          </div>
+
+          <span class="book-room">
+            NO. 204
+          </span>
+
+        </div>
+
+        <div class="red-line"></div>
+
+        <div class="book-meta">
+          <span>PREVIOUS GUEST ENTRIES</span>
+          <span id="entryCount">—</span>
+        </div>
+
+        <div id="entries"
+             class="entries"
+             aria-live="polite">
+
+          <p class="empty-message">
+            Retrieving guest records...
+          </p>
+
+        </div>
+
+        <div class="red-line"></div>
+
+        <div class="message-section">
+
+          <p class="book-label">
+            HOTEL OMEN · GUEST RELATIONS
+          </p>
+
+          <h3>
+            Your feedback<br>
+            is appreciated.
+          </h3>
+
+          <p class="message-intro">
+            We value your comfort and welcome
+            any suggestions to improve our services.
+          </p>
+
+          <div id="messageForm">
+
+            <label for="guestMessage">
+              GUEST COMMENTS & SUGGESTIONS
+            </label>
+
+            <textarea
+              id="guestMessage"
+              maxlength="120"
+              rows="3"
+              placeholder="Share your experience with us..."
+              spellcheck="true"></textarea>
+
+            <div class="message-footer">
+
+              <span id="characterCount">
+                0 / 120
+              </span>
+
+              <button id="leaveMessage"
+                      type="button">
+                LEAVE MESSAGE
+              </button>
+
+            </div>
+
+          </div>
+
+          <p id="submissionMessage"
+             class="submission-message"
+             aria-live="polite"></p>
+
+        </div>
+
+        <div class="red-line"></div>
+
+        <p class="book-bottom">
+          Entries are public. Please avoid personal information.
+        </p>
+
+      </div>
+
+      <div class="departure-action">
+
+        <button id="continueReceipt"
+                type="button">
+          ISSUE DEPARTURE RECEIPT
+        </button>
+
+        <p>
+          We look forward to welcoming you again.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="/guestbook.js" defer></script>
+
+</body>
+</html>

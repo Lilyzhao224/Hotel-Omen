@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>HOTEL OMEN</title>
+  <link rel="stylesheet" href="/style.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    .guest-name-input {
+      width: 100%;
+      min-width: 0;
+      padding: 2px 0 5px;
+      border: none;
+      border-bottom: 1px solid rgba(156,81,68,0.45);
+      border-radius: 0;
+      background: transparent;
+      color: #4b3027;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      outline: none;
+    }
+
+    .guest-name-input::placeholder {
+      color: #a58c77;
+      opacity: 1;
+    }
+
+    .guest-name-input:focus {
+      border-bottom-color: #9c5144;
+    }
+
+    #guestNameMessage {
+      margin: 12px 0 0;
+      color: #964d3f;
+      text-align: center;
+      font: 10px 'DM Mono', monospace;
+    }
+
+    .field:first-child {
+      min-width: 0;
+    }
+  </style>
+</head>
+
+<body class="checkin-locked">
+
+  <!-- 3D HALLWAY -->
+  <div id="world"></div>
+  <div id="fallback">Entering Hotel Omen...</div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <!-- OPENING -->
+  <section id="opening">
+    <div class="opening-content">
+
+      <p class="opening-eyebrow">
+        YOUR RESERVATION IS CONFIRMED
+      </p>
+
+      <h1 class="opening-title">
+        <span class="hotel-word">HOTEL</span>
+        <span class="omen-word">OMEN.</span>
+      </h1>
+
+      <p class="opening-description">
+        Check-in begins at 11:55 PM.
+      </p>
+
+      <button id="beginCheckin" type="button">
+        CHECK IN
+        <span aria-hidden="true">→</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- CHECK-IN -->
+  <section id="checkinOverlay"
+           class="checkin-overlay"
+           hidden>
+
+    <div class="registration-paper">
+
+      <header class="registration-header">
+
+        <div class="registration-brand">
+          <span class="brand-small">THE</span>
+          <span class="brand-title">Hotel Omen</span>
+          <span class="brand-small">
+            GUEST REGISTRATION DEPARTMENT
+          </span>
+        </div>
+
+        <div class="registration-stamp">
+          H.O.
+          <span>204</span>
+        </div>
+      </header>
+
+      <div class="red-line"></div>
+
+      <h2 class="registration-title">
+        Guest Check-In
+      </h2>
+
+      <div class="registration-fields">
+
+        <div class="field">
+          <label class="field-label" for="guestName">
+            NAME OF GUEST
+          </label>
+
+          <input
+            id="guestName"
+            class="guest-name-input"
+            type="text"
+            placeholder="Enter your name"
+            maxlength="30"
+            autocomplete="off"
+            spellcheck="false">
+        </div>
+
+        <div class="field">
+          <span class="field-label">ROOM NO.</span>
+          <span class="field-value">204</span>
+        </div>
+
+        <div class="field">
+          <span class="field-label">TIME</span>
+          <span class="field-value">11:55 PM</span>
+        </div>
+
+      </div>
+
+      <p id="guestNameMessage" hidden>
+        Please enter your name before drawing an omen.
+      </p>
+
+      <!-- PERSONAL OMEN -->
+      <div id="omenSelection">
+
+        <div class="omen-section-heading">
+          <span>PERSONAL OMEN</span>
+          <span>REQUIRED UPON ARRIVAL</span>
+        </div>
+
+        <p class="omen-intro">
+          Each guest must draw one omen
+          before entering the hotel.
+        </p>
+
+        <p class="omen-instruction">
+          SELECT ONE SLIP.
+          NO EXCHANGES ARE PERMITTED.
+        </p>
+
+        <div class="omen-cards">
+
+          <button class="omen-card"
+                  type="button"
+                  data-card="0"
+                  aria-label="Draw first omen">
+            <span class="card-top">HOTEL OMEN</span>
+            <span class="card-ornament">✦</span>
+            <span class="card-number">I</span>
+            <span class="card-bottom">ROOM 204</span>
+          </button>
+
+          <button class="omen-card"
+                  type="button"
+                  data-card="1"
+                  aria-label="Draw second omen">
+            <span class="card-top">HOTEL OMEN</span>
+            <span class="card-ornament">✦</span>
+            <span class="card-number">II</span>
+            <span class="card-bottom">ROOM 204</span>
+          </button>
+
+          <button class="omen-card"
+                  type="button"
+                  data-card="2"
+                  aria-label="Draw third omen">
+            <span class="card-top">HOTEL OMEN</span>
+            <span class="card-ornament">✦</span>
+            <span class="card-number">III</span>
+            <span class="card-bottom">ROOM 204</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- OMEN REVEAL -->
+      <div id="omenReveal" hidden>
+
+        <div class="omen-section-heading">
+          <span>PERSONAL OMEN</span>
+          <span>ASSIGNED</span>
+        </div>
+
+        <div class="revealed-slip">
+          <p class="slip-heading">
+            YOUR PERSONAL OMEN
+          </p>
+
+          <div class="slip-rule"></div>
+
+          <p id="omenMessage"></p>
+
+          <div class="slip-rule"></div>
+
+          <p class="slip-bottom">
+            VALID FOR ONE STAY
+          </p>
+        </div>
+
+        <p class="omen-reminder">
+          Your omen will be returned to you
+          upon departure.
+        </p>
+
+        <button id="confirmCheckin"
+                class="paper-button"
+                type="button">
+          CONTINUE TO YOUR ROOM
+        </button>
+
+        <button id="newStay"
+                class="reset-button"
+                type="button"
+                hidden>
+          START NEW STAY
+        </button>
+
+      </div>
+
+      <div class="red-line bottom-line"></div>
+
+      <footer class="registration-footer">
+        <span>HOTEL MANAGEMENT</span>
+        <span id="registrationStatus">
+          REGISTRATION PENDING
+        </span>
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- SCROLL HINT -->
+  <div id="scrollHint" hidden>
+    SCROLL TO CONTINUE
+    <span class="scroll-arrow">↓</span>
+  </div>
+
+  <!-- HALLWAY NARRATIVE -->
+  <main id="story">
+
+    <section class="beat opening-beat">
+      <div class="copy"></div>
+    </section>
+
+    <!-- LEFT -->
+    <section class="beat beat-left">
+      <div class="copy">
+
+        <h2>Welcome<br>back.</h2>
+
+        <p>
+          The hallway is empty.<br>
+          The lights are still on.
+        </p>
+      </div>
+    </section>
+
+    <!-- RIGHT: WARM HOTEL WELCOME -->
+    <section class="beat beat-right">
+      <div class="copy">
+
+        <p class="story-label">
+          A MESSAGE FROM HOTEL MANAGEMENT
+        </p>
+
+        <h2>For your<br>comfort.</h2>
+
+        <p>
+          We are delighted to welcome you
+          to Hotel Omen.
+        </p>
+
+        <p>
+          We hope you enjoy a peaceful
+          and restful night with us.
+        </p>
+
+        <p>
+          Should you require anything
+          during your stay,
+          please do not hesitate
+          to let us know.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- LEFT: SUSPICIOUS NOTICE -->
+    <section class="beat beat-left">
+      <div class="copy">
+
+        <p class="story-label">
+          HOTEL NOTICE
+        </p>
+
+        <h2>Please read<br>carefully.</h2>
+
+        <button id="inspect" type="button">
+          READ THE NOTICE
+        </button>
+
+      </div>
+    </section>
+
+    <!-- CENTER: ROOM DOOR -->
+    <section class="beat beat-center final-beat">
+      <div class="copy">
+
+        <h2>The door is<br>still closed.</h2>
+
+        <p>
+          It has been waiting for you.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CORRIDOR NOTICE -->
+  <div id="modal"
+       class="notice-modal"
+       hidden>
+
+    <div class="notice-paper"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="noticeTitle">
+
+      <div class="notice-header">
+        <span>HOTEL OMEN</span>
+        <span>CORRIDOR NOTICE</span>
+      </div>
+
+      <div class="red-line"></div>
+
+      <h2 id="noticeTitle">
+        A Notice to All Guests
+      </h2>
+
+      <div class="notice-rule">
+
+        <span>REGARDING THE CORRIDOR</span>
+
+        <p>
+          Knocking may be heard outside guest rooms
+          during the night.
+        </p>
+
+        <p>
+          Guests are advised not to respond.
+        </p>
+
+      </div>
+
+      <div class="red-line"></div>
+
+      <p class="notice-footer">
+        HOTEL MANAGEMENT
+      </p>
+
+      <button id="closeModal"
+              class="paper-button"
+              type="button">
+        CLOSE NOTICE
+      </button>
+
+    </div>
+  </div>
+
+  <!-- STORY TIME AND PROGRESS -->
+  <div id="storyClock" hidden>11:55 PM</div>
+  <div id="percent" hidden>00%</div>
+
+  <div id="pageTransition"></div>
+
+  <script type="module" src="/experience.js"></script>
+  <script src="/performance.js" defer></script>
+  <script src="/soundscape.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Room 204 — Hotel Omen</title>
+  <link rel="stylesheet" href="/room.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <div id="roomWorld"></div>
+  <div class="room-shade"></div>
+  <div class="vignette"></div>
+
+  <!-- LOADING -->
+  <div id="loadingScreen">
+    <div class="loadingContent">
+      <p>ROOM 204</p>
+      <div class="loadingTrack">
+        <div id="loadingBar"></div>
+      </div>
+      <span id="loadingText">
+        Entering your room...
+      </span>
+    </div>
+  </div>
+
+  <!-- SCROLL INSTRUCTION -->
+  <div id="scrollHint" hidden>
+    SCROLL TO CONTINUE
+    <span class="scroll-arrow">↓</span>
+  </div>
+
+  <div id="narrative">
+
+    <!-- ARRIVAL -->
+    <section id="arrival" class="story-overlay">
+      <div class="left-copy">
+        <h1>Your room<br>is ready.</h1>
+        <p>The door closes behind you.</p>
+      </div>
+    </section>
+
+    <!-- GUEST INSTRUCTIONS PROMPT -->
+    <div id="instructionsPrompt"
+         class="interaction-prompt"
+         hidden>
+      <span class="key">F</span>
+      <span>READ GUEST INSTRUCTIONS</span>
+    </div>
+
+    <!-- RULE 01-03 -->
+    <section id="instructionsOverlay"
+             class="paper-overlay"
+             hidden>
+
+      <div class="official-paper">
+
+        <div class="paper-header">
+          <span>HOTEL OMEN</span>
+          <span>ROOM 204</span>
+        </div>
+
+        <div class="paper-line"></div>
+
+        <h2 class="paper-title">
+          Guest Instructions
+        </h2>
+
+        <div class="normal-rule">
+          <span>RULE 01</span>
+          <p>
+            Keep your room key with you at all times.
+          </p>
+        </div>
+
+        <div class="normal-rule">
+          <span>RULE 02</span>
+          <p>
+            Please keep noise to a minimum after 11 PM.
+          </p>
+        </div>
+
+        <div class="normal-rule">
+          <span>RULE 03</span>
+          <p>
+            Return your key before checking out.
+          </p>
+        </div>
+
+        <div class="paper-line"></div>
+
+        <p class="paper-footer">
+          HOTEL MANAGEMENT
+        </p>
+
+        <button id="closeInstructions"
+                class="paper-button"
+                type="button">
+          CONTINUE
+        </button>
+
+      </div>
+    </section>
+
+    <!-- KNOCKING -->
+    <section id="knockingOverlay"
+             class="event-overlay"
+             hidden>
+      <div class="event-content">
+
+        <p class="eyebrow">ROOM 204</p>
+
+        <h2>
+          Someone is<br>at the door.
+        </h2>
+
+        <p>
+          Knocking echoes through the room.
+        </p>
+
+        <div class="choices">
+          <button id="knockBack" type="button">
+            KNOCK BACK
+          </button>
+
+          <button id="staySilent" type="button">
+            STAY SILENT
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KNOCKING RESPONSE -->
+    <section id="knockResponse"
+             class="event-overlay"
+             hidden>
+
+      <div class="event-content">
+        <p class="eyebrow">THE CORRIDOR</p>
+        <h2 id="knockResponseTitle"></h2>
+        <p id="knockResponseText"></p>
+      </div>
+    </section>
+
+    <!-- BEFORE SLEEP -->
+    <section id="beforeSleep"
+             class="story-overlay">
+
+      <div class="center-copy">
+
+        <h2>
+          The hallway<br>is quiet again.
+        </h2>
+
+        <p>
+          There is nothing more to do tonight.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- GOOD MORNING -->
+    <section id="morning"
+             class="story-overlay">
+
+      <div class="left-copy">
+
+        <p class="eyebrow">7:30 AM</p>
+
+        <h2>
+          Good<br>morning.
+        </h2>
+
+        <p>
+          We hope you had a wonderful
+          night's rest.
+        </p>
+
+        <p>
+          It has been our pleasure
+          to have you with us.
+        </p>
+
+        <p>
+          Your check-out is scheduled
+          for 8:00 AM.
+        </p>
+
+        <p>
+          Please make sure you have
+          everything you need before leaving.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- TELEPHONE -->
+    <section id="phoneOverlay"
+             class="event-overlay"
+             hidden>
+
+      <div class="event-content">
+        <p class="eyebrow">
+          ROOM 204 · 7:30 AM
+        </p>
+
+        <h2>
+          The telephone<br>is ringing.
+        </h2>
+
+        <p>No caller is identified.</p>
+
+        <div class="choices">
+          <button id="answerPhone" type="button">
+            ANSWER THE CALL
+          </button>
+
+          <button id="ignorePhone" type="button">
+            LET IT RING
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHONE RESPONSE -->
+    <section id="phoneResponse"
+             class="event-overlay"
+             hidden>
+
+      <div class="event-content">
+        <p class="eyebrow">ROOM 204</p>
+        <h2 id="phoneResponseTitle"></h2>
+        <p id="phoneResponseText"></p>
+      </div>
+    </section>
+
+    <!-- RULE 04 PROMPT -->
+    <div id="rulePrompt"
+         class="interaction-prompt"
+         hidden>
+      <span class="key">F</span>
+      <span>READ DEPARTURE INSTRUCTIONS</span>
+    </div>
+
+    <!-- RULE 04 -->
+    <section id="ruleOverlay"
+             class="paper-overlay"
+             hidden>
+
+      <div class="official-paper different-paper">
+
+        <div class="paper-header">
+          <span>HOTEL OMEN</span>
+          <span>DEPARTURE NOTICE</span>
+        </div>
+
+        <div class="paper-line"></div>
+
+        <p class="rule-number">
+          RULE 04
+        </p>
+
+        <p class="rule04-text">
+          Before leaving your room,
+          turn off the light and count
+          slowly to five.
+        </p>
+
+        <div class="paper-line"></div>
+
+        <p class="paper-footer">
+          Please complete all required procedures
+          before departure.
+        </p>
+
+        <button id="closeRule"
+                class="paper-button"
+                type="button">
+          CONTINUE
+        </button>
+
+      </div>
+    </section>
+
+    <!-- DEPARTURE DECISION -->
+    <section id="departureOverlay"
+             class="event-overlay"
+             hidden>
+
+      <div class="event-content">
+
+        <p class="eyebrow">
+          8:00 AM · DEPARTURE
+        </p>
+
+        <h2>
+          Are you ready<br>to leave?
+        </h2>
+
+        <p>
+          The instructions are still on the door.
+        </p>
+
+        <div class="choices">
+
+          <button id="followRule" type="button">
+            TURN OFF THE LIGHT AND COUNT TO FIVE
+          </button>
+
+          <button id="ignoreRule" type="button">
+            LEAVE WITHOUT FOLLOWING RULE 04
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTING -->
+    <section id="countOverlay"
+             class="event-overlay counting-overlay"
+             hidden>
+
+      <div class="event-content">
+        <p class="eyebrow">THE LIGHTS ARE OFF</p>
+        <div id="countNumber">1</div>
+        <p>Count slowly to five.</p>
+      </div>
+    </section>
+
+    <!-- PROCEED TO CHECK-OUT -->
+    <section id="stageEnding"
+             class="event-overlay"
+             hidden>
+
+      <div class="event-content">
+        <p class="eyebrow">8:00 AM · ROOM 204</p>
+
+        <h2>
+          Your stay<br>is almost over.
+        </h2>
+
+        <p>
+          Please proceed to check-out
+          to finalize your departure.
+        </p>
+
+        <div class="choices">
+          <button id="proceedCheckout"
+                  type="button">
+            PROCEED TO CHECK-OUT
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- OVERNIGHT BLACK TRANSITION -->
+  <div id="nightTransition" hidden>
+    <p>After one night.</p>
+  </div>
+
+  <!-- SCROLL AREA -->
+  <main id="scrollStory">
+    <div class="scroll-space"></div>
+  </main>
+
+  <!-- CLOCK -->
+  <div id="roomClock">11:59 PM</div>
+  <div id="progress">00%</div>
+
+  <div id="errorMessage" hidden></div>
+
+  <script type="module" src="/room.js"></script>
+  <script src="/performance.js" defer></script>
+  <script src="/soundscape.js" defer></script>
+</body>
+</html>

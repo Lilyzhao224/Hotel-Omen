@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050505;
+  color: #f2e6d8;
+  font-family: "Inter", sans-serif;
+}
+
+#scene-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#checkout-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-darken {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.4)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+.top-ui {
+  position: absolute;
+  top: 28px;
+  left: 34px;
+  right: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 230, 216, 0.82);
+}
+
+.brand,
+.status {
+  opacity: 0.92;
+}
+
+.intro-panel,
+.record-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.intro-panel {
+  flex-direction: column;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.eyebrow {
+  margin: 0 0 10px 0;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 230, 216, 0.72);
+}
+
+.intro-panel h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(52px, 7vw, 94px);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.intro-copy {
+  margin: 18px 0 28px 0;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(242, 230, 216, 0.82);
+}
+
+.main-btn {
+  appearance: none;
+  border: 1px solid rgba(232, 210, 185, 0.58);
+  background: rgba(43, 24, 18, 0.54);
+  color: #f2e6d8;
+  padding: 14px 22px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.main-btn:hover {
+  background: rgba(76, 44, 32, 0.74);
+  border-color: rgba(242, 230, 216, 0.88);
+  transform: translateY(-1px);
+}
+
+.record-card {
+  width: min(620px, 92vw);
+  padding: 36px 34px 30px;
+  background: rgba(20, 11, 9, 0.9);
+  border: 1px solid rgba(232, 210, 185, 0.18);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.record-label {
+  margin: 0 0 8px 0;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 230, 216, 0.62);
+}
+
+.record-card h2 {
+  margin: 0 0 26px 0;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.record-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.record-row.verified span:last-child {
+  color: #d6d0b9;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(242, 230, 216, 0.14);
+  margin: 8px 0 24px;
+}
+
+.rule4-block {
+  text-align: center;
+  padding: 10px 0 6px;
+}
+
+.rule4-label {
+  margin: 0 0 10px 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(242, 230, 216, 0.62);
+}
+
+.rule4-block h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(52px, 7vw, 90px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: #f3ddd1;
+}
+
+.rule4-note {
+  margin: 14px auto 0;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(242, 230, 216, 0.8);
+}
+
+.record-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.progress {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  z-index: 10;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: rgba(242, 230, 216, 0.8);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.fade-out {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+@media (max-width: 768px) {
+  .top-ui {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    font-size: 10px;
+  }
+
+  .record-card {
+    padding: 28px 22px 24px;
+  }
+
+  .record-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .progress {
+    right: 18px;
+    bottom: 16px;
+    font-size: 10px;
+  }
+}

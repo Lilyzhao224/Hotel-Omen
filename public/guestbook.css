@@ -1,0 +1,408 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+:root {
+  --cream: #eee0c8;
+  --paper: #e5d8bc;
+  --ink: #493327;
+  --red: #995346;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #120c09;
+  color: var(--cream);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.background,
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.background {
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      #3d2b20 0%,
+      #23170f 50%,
+      #0b0806 100%
+    );
+}
+
+.vignette {
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 28%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+}
+
+.site-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 30px 35px;
+
+  color: #c7ab8b;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.13em;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+
+  padding: 45px 20px 100px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+
+  color: #c4a384;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.15em;
+}
+
+#registry > h1,
+#invalidVisit > h1 {
+  margin: 0;
+
+  font: 400 clamp(52px, 7vw, 85px)/1.05
+    'Playfair Display', Georgia, serif;
+
+  letter-spacing: -0.045em;
+}
+
+.introduction {
+  margin: 23px auto 43px;
+  max-width: 460px;
+
+  color: #d0b89e;
+  font: 15px/1.75 Georgia, serif;
+}
+
+/* REGISTRY PAPER */
+
+.registry-book {
+  width: min(650px, 100%);
+  margin: 0 auto;
+
+  padding: clamp(24px, 5vw, 44px);
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(102, 66, 39, 0.026) 0px,
+      rgba(102, 66, 39, 0.026) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(140deg, #eee3cb, #d8c5a5);
+
+  color: var(--ink);
+  text-align: left;
+
+  border: 1px solid #b29a79;
+  box-shadow: 0 25px 90px rgba(0,0,0,0.6);
+}
+
+.book-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.book-label {
+  margin: 0;
+  color: var(--red);
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+}
+
+.book-heading h2 {
+  margin: 6px 0 0;
+
+  color: #8f493c;
+
+  font: italic 400 clamp(38px, 6vw, 55px)
+    'Playfair Display', Georgia, serif;
+}
+
+.book-room {
+  padding: 11px;
+
+  color: var(--red);
+  border: 1px solid var(--red);
+
+  font: 10px 'DM Mono', monospace;
+  transform: rotate(-8deg);
+}
+
+.red-line {
+  height: 1px;
+  margin: 26px 0;
+
+  background: var(--red);
+  opacity: 0.75;
+}
+
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+
+  font: 10px 'DM Mono', monospace;
+  color: #895d4a;
+  letter-spacing: 0.05em;
+}
+
+/* ANONYMOUS RECORDS */
+
+.entries {
+  display: grid;
+  gap: 0;
+
+  margin: 20px 0 10px;
+  max-height: 365px;
+  overflow-y: auto;
+
+  scrollbar-color: #ad8e72 transparent;
+}
+
+.entry {
+  padding: 20px 9px;
+
+  border-bottom:
+    1px solid rgba(145, 89, 71, 0.35);
+}
+
+.entry-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: #936554;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.06em;
+}
+
+.entry-text {
+  margin: 12px 0 0;
+
+  font: italic 400 21px/1.5
+    'Playfair Display', Georgia, serif;
+
+  color: #50372b;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.empty-message {
+  margin: 30px 0;
+  color: #795c4b;
+  font: italic 17px Georgia, serif;
+  text-align: center;
+}
+
+/* MESSAGE FORM */
+
+.message-section {
+  text-align: center;
+}
+
+.message-section h3 {
+  margin: 14px 0;
+
+  font: 400 clamp(28px, 5vw, 40px)/1.15
+    'Playfair Display', Georgia, serif;
+}
+
+.message-intro {
+  margin: 0 auto 27px;
+  max-width: 370px;
+
+  color: #795e4b;
+  font: 14px/1.65 Georgia, serif;
+}
+
+#messageForm label {
+  display: block;
+
+  margin-bottom: 10px;
+  text-align: left;
+
+  color: #895747;
+  font: 10px 'DM Mono', monospace;
+}
+
+#guestMessage {
+  width: 100%;
+  min-height: 105px;
+  padding: 14px;
+
+  resize: vertical;
+
+  border: 1px solid rgba(151,83,67,0.5);
+  outline: none;
+
+  background: rgba(255,248,229,0.28);
+  color: #4b3328;
+
+  font: italic 19px/1.5 Georgia, serif;
+}
+
+#guestMessage:focus {
+  border-color: #945143;
+}
+
+#guestMessage::placeholder {
+  color: #99806c;
+}
+
+.message-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 15px;
+}
+
+#characterCount {
+  font: 10px 'DM Mono', monospace;
+  color: #886b58;
+}
+
+#leaveMessage {
+  padding: 13px 18px;
+
+  border: 1px solid #855340;
+  background: transparent;
+  color: #50352a;
+
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+#leaveMessage:hover {
+  background: rgba(150,78,58,0.13);
+}
+
+#leaveMessage:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.submission-message {
+  min-height: 18px;
+  margin: 15px 0 0;
+
+  color: #835c49;
+  font: 12px Georgia, serif;
+}
+
+.book-bottom {
+  margin: 0;
+  text-align: center;
+
+  color: #936e56;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+/* END ACTION */
+
+.departure-action {
+  margin: 36px auto 0;
+  text-align: center;
+}
+
+#continueReceipt {
+  padding: 17px 30px;
+
+  color: var(--cream);
+  background: rgba(84,49,31,0.65);
+
+  border: 1px solid #c8a98d;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+
+  cursor: pointer;
+}
+
+#continueReceipt:hover {
+  background: rgba(130,76,48,0.8);
+}
+
+.departure-action p {
+  color: #bca38b;
+  font: 12px Georgia, serif;
+}
+
+#invalidVisit p {
+  margin: 25px auto;
+  font: 16px Georgia, serif;
+}
+
+#invalidVisit a {
+  display: inline-block;
+  padding: 15px 25px;
+
+  border: 1px solid #c9ab8b;
+  color: var(--cream);
+
+  text-decoration: none;
+  font: 11px 'DM Mono', monospace;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 22px 18px;
+    font-size: 8px;
+  }
+
+  main {
+    padding: 34px 16px 75px;
+  }
+
+  .registry-book {
+    padding: 26px 20px;
+  }
+
+  .entry-text {
+    font-size: 19px;
+  }
+}
